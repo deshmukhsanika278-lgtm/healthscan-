@@ -1,98 +1,195 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function Index() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
+    <ScrollView style={styles.container}>
+      {/* Hero Section */}
+      <View style={styles.heroBox}>
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={{ uri: "https://images.unsplash.com/photo-1580281658629-7d5ff90c4f1b" }}
+          style={styles.heroImage}
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+        <View style={styles.heroOverlay}>
+          <Text style={styles.heroTitle}>HealthScan</Text>
+          <Text style={styles.heroSubtitle}>Smart • Fast • Accessible</Text>
+        </View>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Quick Scan Buttons */}
+      <Text style={styles.sectionTitle}>Start Health Check</Text>
+      <View style={styles.scanRow}>
+        <TouchableOpacity style={styles.scanCard}>
+          <Ionicons name="camera" size={40} color="#ffffff" />
+          <Text style={styles.scanCardText}>Camera Scan</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.scanCardBlue}>
+          <Ionicons name="cloud-upload" size={40} color="#ffffff" />
+          <Text style={styles.scanCardText}>Upload Report</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Accessibility Features */}
+      <Text style={styles.sectionTitle}>Accessibility</Text>
+      <View style={styles.accessCard}>
+        <TouchableOpacity style={styles.accessRow}>
+          <Ionicons name="mic" size={26} color="#333" />
+          <Text style={styles.accessText}>Voice Commands</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.accessRow}>
+          <Ionicons name="resize" size={26} color="#333" />
+          <Text style={styles.accessText}>Large Buttons</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.accessRow}>
+          <Ionicons name="volume-high" size={26} color="#333" />
+          <Text style={styles.accessText}>Audio Guidance</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.accessRow}>
+          <Ionicons name="contrast" size={26} color="#333" />
+          <Text style={styles.accessText}>High Contrast Mode</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Recent Activity */}
+      <Text style={styles.sectionTitle}>Recent Activity</Text>
+      <View style={styles.recentBox}>
+        <View style={styles.recentItem}>
+          <Ionicons name="checkmark-circle" size={22} color="#4CAF50" />
+          <Text style={styles.recentText}>Skin Scan • 18 Nov</Text>
+        </View>
+        <View style={styles.recentItem}>
+          <Ionicons name="checkmark-circle" size={22} color="#4CAF50" />
+          <Text style={styles.recentText}>Eye Report • 16 Nov</Text>
+        </View>
+        <View style={styles.recentItem}>
+          <Ionicons name="checkmark-circle" size={22} color="#4CAF50" />
+          <Text style={styles.recentText}>Nutrition Check • 14 Nov</Text>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#F2F6FF",
+    paddingHorizontal: 18,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  heroBox: {
+    height: 220,
+    borderRadius: 20,
+    overflow: "hidden",
+    marginTop: 20,
+    marginBottom: 25,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  heroImage: {
+    width: "100%",
+    height: "100%",
+  },
+
+  heroOverlay: {
+    position: "absolute",
+    bottom: 20,
+    left: 20,
+  },
+
+  heroTitle: {
+    color: "#000000",
+    fontSize: 32,
+    fontWeight: "bold",
+  },
+
+  heroSubtitle: {
+    color: "#000000",
+    fontSize: 16,
+    opacity: 0.9,
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+    marginBottom: 10,
+    marginTop: 10,
+  },
+
+  scanRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+
+  scanCard: {
+    backgroundColor: "#4CAF50",
+    paddingVertical: 28,
+    borderRadius: 18,
+    width: "48%",
+    alignItems: "center",
+  },
+
+  scanCardBlue: {
+    backgroundColor: "#3B82F6",
+    paddingVertical: 28,
+    borderRadius: 18,
+    width: "48%",
+    alignItems: "center",
+  },
+
+  scanCardText: {
+    color: "white",
+    fontSize: 16,
+    marginTop: 8,
+    fontWeight: "bold",
+  },
+
+  accessCard: {
+    backgroundColor: "white",
+    padding: 18,
+    borderRadius: 18,
+    marginTop: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+
+  accessRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 10,
+  },
+
+  accessText: {
+    marginLeft: 12,
+    fontSize: 16,
+    color: "#333",
+  },
+
+  recentBox: {
+    backgroundColor: "white",
+    padding: 18,
+    borderRadius: 18,
+    marginTop: 10,
+    marginBottom: 30,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+
+  recentItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 8,
+  },
+
+  recentText: {
+    marginLeft: 8,
+    fontSize: 15,
   },
 });
